@@ -66,7 +66,7 @@ To run dprint with `nix fmt`, replace nixfmt-tree with dprint:
       pkgs = nixpkgs.legacyPackages.${system};
     in
     pkgs.writeShellScriptBin "dprint-fmt" ''
-      exec "${lib.getExe pkgs.dprint}" fmt "$@"
+      exec "${pkgs.lib.getExe pkgs.dprint}" fmt "$@"
     ''
   );
 }
