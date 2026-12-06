@@ -34,6 +34,14 @@ Works with no configuration by default. To add configuration, specify a `"nix"` 
 }
 ```
 
+| Option        | Default | Notes                                                                    |
+| ------------- | ------- | ------------------------------------------------------------------------ |
+| `lineWidth`   | `100`   | nixfmt's `--width`                                                       |
+| `indentWidth` | `2`     | nixfmt's `--indent`                                                      |
+| `newLineKind` | `"lf"`  | `"lf"`, `"crlf"` or `"auto"` (the newline found at the end of each file) |
+
+The defaults are nixfmt's, so the global `lineWidth`, `indentWidth` and `newLineKind` in your dprint.json are used when they're set and nixfmt's defaults otherwise. nixfmt always indents with spaces, so `useTabs` isn't supported and the global `useTabs` is ignored.
+
 ## Tips
 
 To format Nix code blocks in Markdown, use the `tags` option of the [Markdown plugin](https://github.com/dprint/dprint-plugin-markdown):
