@@ -47,6 +47,12 @@ pub fn resolve_config(
       global_config.indent_width.unwrap_or(defaults.indent as u8),
       &mut diagnostics,
     ),
+    new_line_kind: get_value(
+      &mut config,
+      "newLineKind",
+      global_config.new_line_kind.unwrap_or(NewLineKind::LineFeed),
+      &mut diagnostics,
+    ),
   };
 
   diagnostics.extend(get_unknown_property_diagnostics(config));

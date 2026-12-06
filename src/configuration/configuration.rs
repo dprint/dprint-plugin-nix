@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+use dprint_core::configuration::NewLineKind;
 use serde::Deserialize;
 use serde::Serialize;
 
@@ -15,4 +16,5 @@ use serde::Serialize;
 pub struct Configuration {
   pub line_width: u32,
   pub indent_width: u8,
+  pub new_line_kind: NewLineKind,
 }
