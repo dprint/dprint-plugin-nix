@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MPL-2.0
 
+use std::borrow::Cow;
 use std::path::Path;
 
 use dprint_core::configuration::resolve_new_line_kind;
@@ -15,11 +16,15 @@ pub enum FormatError {
 }
 
 pub fn format_text(_file_path: &Path, input_text: &str, config: &Configuration) -> Result<Option<String>, FormatError> {
+  let new_line = resolve_new_line_kind(input_text, config.new_line_kind);
   // nixfmt-rs writes its own newlines as line feeds, but keeps the carriage
   // returns inside strings, so give it line feeds only and apply the newline
   // kind afterwards
-  let new_line = resolve_new_line_kind(input_text, config.new_line_kind);
-  let normalized_text = input_text.replace("\r\n", "\n");
+  let normalized_text = if input_text.contains('\r') {
+    Cow::Owned(input_text.replace("\r\n", "\n"))
+  } else {
+    Cow::Borrowed(input_text)
+  };
   let formatted = nixfmt_rs::format_with(&normalized_text, &build_options(config))
     .map_err(|err| FormatError::Nixfmt(nixfmt_rs::format_error(&normalized_text, None, &err)))?;
   let formatted = if new_line == "\n" {
