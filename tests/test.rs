@@ -71,6 +71,49 @@ fn should_fail_on_parse_error() {
   assert!(message.starts_with("Formatting failed: "), "{message}");
 }
 
+#[test]
+fn should_use_lf_for_crlf_input() {
+  let result = format_text(
+    &PathBuf::from("./file.nix"),
+    "{\r\na = ''\r\n  x\r\n'';\r\n}\r\n",
+    &default_config(),
+  )
+  .unwrap();
+  assert_eq!(result.unwrap(), "{\n  a = ''\n    x\n  '';\n}\n");
+}
+
+#[test]
+fn should_keep_crlf_with_auto() {
+  let mut config = default_config();
+  config.new_line_kind = NewLineKind::Auto;
+  let result = format_text(
+    &PathBuf::from("./file.nix"),
+    "{\r\na = ''\r\n  x\r\n'';\r\n}\r\n",
+    &config,
+  )
+  .unwrap();
+  assert_eq!(result.unwrap(), "{\r\n  a = ''\r\n    x\r\n  '';\r\n}\r\n");
+}
+
+#[test]
+fn should_return_none_for_formatted_crlf_text() {
+  let mut config = default_config();
+  config.new_line_kind = NewLineKind::CarriageReturnLineFeed;
+  let result = format_text(&PathBuf::from("./file.nix"), "{\r\n  a = 1;\r\n}\r\n", &config).unwrap();
+  assert!(result.is_none());
+}
+
+#[test]
+fn should_use_global_new_line_kind() {
+  let global_config = GlobalConfiguration {
+    new_line_kind: Some(NewLineKind::CarriageReturnLineFeed),
+    ..Default::default()
+  };
+  let result = resolve_config(Default::default(), &global_config);
+  assert!(result.diagnostics.is_empty());
+  assert_eq!(result.config.new_line_kind, NewLineKind::CarriageReturnLineFeed);
+}
+
 fn default_config() -> Configuration {
   resolve_config(Default::default(), &GlobalConfiguration::default()).config
 }
