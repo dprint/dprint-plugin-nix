@@ -2,6 +2,20 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-nix/0.0.0/schema.json",
   "type": "object",
+  "x-plugin": {
+    "displayName": "nix",
+    "description": "nixfmt-rs (Nix) wrapper plugin.",
+    "keywords": [
+      "nix",
+      "nixfmt-rs"
+    ],
+    "configKey": "nix",
+    "fileExtensions": [
+      "nix"
+    ],
+    "configExcludes": []
+  },
+  "x-overview": "Wrapper plugin that formats Nix code via [nixfmt-rs](https://github.com/Mic92/nixfmt-rs), a Rust port of [nixfmt](https://github.com/NixOS/nixfmt).\n\nFormats .nix files.\n\n> **Warning:** This plugin is updated after upstream nixfmt and nixfmt-rs, so its output can lag behind the latest nixfmt. We recommend against using it for nixpkgs or other NixOS organization contributions.\n\n## Install and Setup\n\nIn your project's directory with a dprint.json file, run:\n\n```shellsession\ndprint add nix\n```\n\nThis will update your config file to have an entry for the plugin. Then optionally specify a `\"nix\"` property to add configuration:\n\n```jsonc\n{\n  \"nix\": {\n    // nix config goes here\n  },\n  \"plugins\": [\n    \"npm:@dprint/nix@x.x.x\"\n  ]\n}\n```\n",
   "x-playground": {
     "input": [
       "{ config, lib, pkgs, ... }:",
