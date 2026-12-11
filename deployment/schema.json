@@ -2,6 +2,19 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://plugins.dprint.dev/dprint/dprint-plugin-nix/0.0.0/schema.json",
   "type": "object",
+  "x-plugin": {
+    "displayName": "nix",
+    "description": "nixfmt-rs (Nix) wrapper plugin.",
+    "keywords": [
+      "nix",
+      "nixfmt-rs"
+    ],
+    "configKey": "nix",
+    "fileExtensions": [
+      "nix"
+    ],
+    "configExcludes": []
+  },
   "x-playground": {
     "input": [
       "{ config, lib, pkgs, ... }:",
